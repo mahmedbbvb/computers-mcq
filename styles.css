@@ -228,3 +228,7 @@ body.is-locked{overflow:hidden}
 .intro-ok{width:100%; padding:14px 10px; font-size:15.5px; border-radius:13px}
 .about-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px}
 .about-actions .nav-btn{font-size:14px; padding:13px 8px}
+
+/* ---------- link back to the subject hub ---------- */
+.foot-btn.hub{color:var(--accent); border-color:#a7f3d0; background:#ecfdf5; text-decoration:none}
+.foot-btn.hub:active{background:#d1fae5}
