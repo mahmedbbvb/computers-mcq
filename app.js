@@ -33,6 +33,9 @@
     options: document.getElementById('options'),
     feedback: document.getElementById('feedback'),
     qNote: document.getElementById('qNote'),
+    study: document.getElementById('studyBlock'),
+    terms: document.getElementById('termsList'),
+    explain: document.getElementById('explainText'),
     mistakesView: document.getElementById('mistakesView'),
     mistakesSummary: document.getElementById('mistakesSummary'),
     mistakeFilters: document.getElementById('mistakeFilters'),
@@ -306,6 +309,35 @@
     renderQuiz();
   }
 
+  function renderStudy(q, a) {
+    if (a === undefined || a === null) {
+      el.study.hidden = true;
+      el.terms.innerHTML = '';
+      el.explain.textContent = '';
+      return;
+    }
+    el.terms.innerHTML = '';
+    (q.terms || []).forEach(function (pair) {
+      var li = document.createElement('li');
+      var en = document.createElement('span');
+      en.className = 'term-en';
+      en.dir = 'ltr';
+      en.textContent = pair[0];
+      var eq = document.createElement('span');
+      eq.className = 'term-eq';
+      eq.textContent = '=';
+      var ar = document.createElement('span');
+      ar.className = 'term-ar';
+      ar.textContent = pair[1];
+      li.appendChild(en);
+      li.appendChild(eq);
+      li.appendChild(ar);
+      el.terms.appendChild(li);
+    });
+    el.explain.textContent = q.explain || '';
+    el.study.hidden = !(q.terms && q.terms.length) && !q.explain;
+  }
+
   function renderQuiz() {
     var lec = byId(state.lec);
     if (!lec) { renderHome(); return; }
@@ -373,6 +405,8 @@
       el.qNote.hidden = true;
       el.qNote.innerHTML = '';
     }
+
+    renderStudy(q, a);
 
     el.prev.disabled = i === 0;
     el.next.disabled = i === lec.q.length - 1;
@@ -515,6 +549,18 @@
       body.appendChild(qt);
       body.appendChild(c);
       body.appendChild(r);
+      if (it.q.terms && it.q.terms.length) {
+        var mt = document.createElement('div');
+        mt.className = 'm-terms';
+        mt.textContent = it.q.terms.map(function (p) { return p[0] + ' = ' + p[1]; }).join(' · ');
+        body.appendChild(mt);
+      }
+      if (it.q.explain) {
+        var ex = document.createElement('div');
+        ex.className = 'm-explain';
+        ex.textContent = it.q.explain;
+        body.appendChild(ex);
+      }
       body.appendChild(btn);
       card.appendChild(body);
       el.mistakesList.appendChild(card);

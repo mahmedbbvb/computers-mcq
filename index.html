@@ -57,6 +57,17 @@
     <div class="options" id="options" role="group" aria-label="الاختيارات"></div>
     <p class="feedback" id="feedback" aria-live="polite"></p>
     <p class="qnote" id="qNote" hidden></p>
+
+    <div class="study" id="studyBlock" hidden>
+      <div class="study-card">
+        <div class="study-title">الكلمات المهمة</div>
+        <ul class="terms" id="termsList"></ul>
+      </div>
+      <div class="study-card explain-card">
+        <div class="study-title">الشرح</div>
+        <p class="explain-text" id="explainText"></p>
+      </div>
+    </div>
     <div class="pagefoot">
       <a class="foot-btn hub" href="https://mahmedbbvb.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9.2c0 .5.4.8.9.8h10.2c.5 0 .9-.3.9-.8V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>كل المواد</span></a>
       <button id="aboutBtn" type="button" class="foot-btn">
@@ -118,6 +129,7 @@
     <h2 id="aboutTitle">عن التطبيق</h2>
     <p class="intro-line">مراجعة الحاسبات (CSE012): 238 سؤال اختيار من متعدد في 5 محاضرات، كلها من ملفاتك.</p>
     <p class="intro-line">أسئلة L4 إجاباتها من ملف الموديل أنسر، وأسئلة L1 إجاباتها مستنبطة من نص السؤال لأن مفيش مفتاح في الملف.</p>
+    <p class="intro-line">تحت كل سؤال بعد ما تجاوب: الكلمات المهمة (English = عربي) وشرح قصير بالمصري.</p>
     <p class="intro-line">إجاباتك وتقدمك محفوظين على الجهاز ده بس، مفيش حساب ولا سيرفر.</p>
     <p class="intro-highlight">وصلي على النبي <img class="saw" src="saw.png" alt="ﷺ" width="26" height="24"></p>
     <div class="about-actions">
@@ -127,7 +139,7 @@
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
-<script src="data.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
